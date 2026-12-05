@@ -1,0 +1,81 @@
+// Exact frozen64-entry family/outline mapping. Runtime reads remain and
+// must match all64 bytes before either semantic/fusion operator can run.
+module a2_outline_rom(input wire [5:0] index,input wire [1:0] beat,input wire [127:0] data,
+ output reg [5:0] value,output wire load_bad);
+ reg [127:0] expected;
+ always @*begin
+  case(index)
+   6'd0:value=6'd0;
+   6'd1:value=6'd1;
+   6'd2:value=6'd2;
+   6'd3:value=6'd0;
+   6'd4:value=6'd0;
+   6'd5:value=6'd0;
+   6'd6:value=6'd0;
+   6'd7:value=6'd1;
+   6'd8:value=6'd1;
+   6'd9:value=6'd1;
+   6'd10:value=6'd0;
+   6'd11:value=6'd0;
+   6'd12:value=6'd1;
+   6'd13:value=6'd0;
+   6'd14:value=6'd1;
+   6'd15:value=6'd0;
+   6'd16:value=6'd1;
+   6'd17:value=6'd1;
+   6'd18:value=6'd18;
+   6'd19:value=6'd2;
+   6'd20:value=6'd2;
+   6'd21:value=6'd2;
+   6'd22:value=6'd2;
+   6'd23:value=6'd0;
+   6'd24:value=6'd0;
+   6'd25:value=6'd18;
+   6'd26:value=6'd2;
+   6'd27:value=6'd0;
+   6'd28:value=6'd1;
+   6'd29:value=6'd18;
+   6'd30:value=6'd2;
+   6'd31:value=6'd0;
+   6'd32:value=6'd18;
+   6'd33:value=6'd18;
+   6'd34:value=6'd2;
+   6'd35:value=6'd2;
+   6'd36:value=6'd1;
+   6'd37:value=6'd18;
+   6'd38:value=6'd1;
+   6'd39:value=6'd1;
+   6'd40:value=6'd18;
+   6'd41:value=6'd1;
+   6'd42:value=6'd1;
+   6'd43:value=6'd18;
+   6'd44:value=6'd1;
+   6'd45:value=6'd1;
+   6'd46:value=6'd1;
+   6'd47:value=6'd1;
+   6'd48:value=6'd18;
+   6'd49:value=6'd1;
+   6'd50:value=6'd1;
+   6'd51:value=6'd1;
+   6'd52:value=6'd18;
+   6'd53:value=6'd18;
+   6'd54:value=6'd18;
+   6'd55:value=6'd1;
+   6'd56:value=6'd18;
+   6'd57:value=6'd1;
+   6'd58:value=6'd18;
+   6'd59:value=6'd1;
+   6'd60:value=6'd18;
+   6'd61:value=6'd1;
+   6'd62:value=6'd18;
+   6'd63:value=6'd18;
+  endcase
+  case(beat)
+   2'd0:expected=128'h00010001000001010100000000020100;
+   2'd1:expected=128'h00021201000212000002020202120101;
+   2'd2:expected=128'h01010101120101120101120102021212;
+   2'd3:expected=128'h12120112011201120112121201010112;
+  endcase
+ end
+ assign load_bad=data!=expected;
+endmodule

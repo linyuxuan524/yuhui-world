@@ -1,0 +1,10 @@
+**/build/
+**/__pycache__/
+**/.venv/
+**/managed_components/
+gesture/models/
+*.local.*
+.env
+.env.*
+sdkconfig
+sdkconfig.old
